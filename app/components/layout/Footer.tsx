@@ -53,6 +53,16 @@ export default function Footer() {
       </div>
       <div className={`container ${styles.bottom}`}>
         <p>© 2027 Herbaria · Proyecto conceptual de Camila Ladner. No se venden plantas reales.</p>
+        <p className={styles.credito}>
+          Foto de inicio:{' '}
+          <a href="https://unsplash.com/@behy_studio" target="_blank" rel="noopener noreferrer">
+            Behnam Norouzi
+          </a>{' '}
+          en{' '}
+          <a href="https://unsplash.com/photos/sLXC_oNOdbA" target="_blank" rel="noopener noreferrer">
+            Unsplash
+          </a>
+        </p>
       </div>
     </footer>
   )

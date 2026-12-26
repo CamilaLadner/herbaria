@@ -4,17 +4,34 @@ import Image from 'next/image'
 import { useClientValue } from '../../lib/useClientValue'
 import styles from './HeroArt.module.css'
 
-type Variante = 'arco' | 'arco-foto' | 'difuminado' | 'original'
+type Variante = 'foto' | 'arco' | 'arco-foto' | 'difuminado' | 'original'
 
 /**
  * Imagen del inicio en dos tratamientos para comparar.
- * Por defecto: arco. Para comparar, agregá ?hero=arco-foto, ?hero=difuminado o ?hero=original a la dirección.
+ * Por defecto: la foto del banco de madera. Las versiones anteriores siguen con ?hero=arco, ?hero=arco-foto, ?hero=difuminado u ?hero=original.
+ *
+ * Foto: Behnam Norouzi en Unsplash (licencia Unsplash): https://unsplash.com/photos/sLXC_oNOdbA
  */
 export default function HeroArt() {
   const variante = useClientValue<Variante>(() => {
     const v = new URLSearchParams(window.location.search).get('hero')
-    return v === 'arco-foto' || v === 'difuminado' || v === 'original' ? v : 'arco'
-  }, 'arco')
+    return v === 'arco' || v === 'arco-foto' || v === 'difuminado' || v === 'original' ? v : 'foto'
+  }, 'foto')
+
+  if (variante === 'foto') {
+    return (
+      <div className={styles.fotoMarco}>
+        <Image
+          src="https://images.unsplash.com/photo-1633169744241-a4323857e7dc"
+          alt="Plantas en macetas sobre un banco de madera, junto a una cortina de lino con luz suave"
+          fill
+          priority
+          sizes="(max-width: 860px) min(100vw, 420px), 520px"
+          className={styles.foto}
+        />
+      </div>
+    )
+  }
 
   if (variante === 'difuminado') {
     return (

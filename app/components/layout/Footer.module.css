@@ -70,3 +70,15 @@
     grid-column: 1 / -1;
   }
 }
+
+.credito {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.credito a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

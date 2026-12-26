@@ -39,3 +39,20 @@
 .difuminado .img {
   filter: saturate(1.02);
 }
+
+/* Foto del banco de madera dentro de un arco; el recorte deja afuera la alfombra de abajo */
+.fotoMarco {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 520px;
+  margin-inline: auto;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  overflow: hidden;
+  background: var(--color-card);
+  box-shadow: 0 24px 48px -28px rgb(4 50 34 / 0.35);
+}
+
+.foto {
+  object-fit: cover;
+  object-position: 50% 28%;
+}
