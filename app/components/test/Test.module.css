@@ -95,7 +95,7 @@
   gap: 0.5rem;
 }
 
-.summary .chip {
+.summary :global(.chip) {
   cursor: default;
 }
 

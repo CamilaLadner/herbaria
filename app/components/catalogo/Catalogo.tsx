@@ -110,7 +110,7 @@ export default function Catalogo() {
 
   return (
     <>
-      <section className="section" style={{ paddingBottom: '2rem' }} aria-labelledby="catalogo-titulo">
+      <section className="section" style={{ paddingTop: 'clamp(2.5rem, 5vw, 4rem)', paddingBottom: '2rem' }} aria-labelledby="catalogo-titulo">
         <div className="container stack" style={{ '--stack-gap': '0.75rem' } as React.CSSProperties}>
           <nav aria-label="Migas de pan" className="muted">
             <Link href="/">Inicio</Link> / <span aria-current="page">Plantas</span>

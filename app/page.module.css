@@ -85,6 +85,8 @@
     grid-template-columns: 1fr;
   }
   .heroMedia {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
+    width: min(100%, 420px);
+    justify-self: center;
   }
 }

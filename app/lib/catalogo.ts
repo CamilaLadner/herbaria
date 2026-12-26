@@ -155,11 +155,10 @@ export function aplicarFiltros(lista: Planta[], sel: Seleccion, excepto?: Filtro
 
 /** Cuántas plantas quedarían si se suma esta opción a la selección actual. */
 export function contarOpcion(sel: Seleccion, key: FiltroKey, value: string): number {
+  // Cuántas plantas tiene esta opción sola, respetando los demás filtros.
   const base = aplicarFiltros(plantas, sel, key)
-  const vals = sel[key] ?? []
-  const nextVals = vals.includes(value) ? vals : [...vals, value]
   const g = filtros.find((f) => f.key === key)!
-  return base.filter((p) => nextVals.some((v) => g.match(p, v))).length
+  return base.filter((p) => g.match(p, value)).length
 }
 
 /** Para el estado vacío: qué grupo conviene sacar y cuántas plantas aparecerían. */

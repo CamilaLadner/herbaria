@@ -60,23 +60,30 @@ export default function Header() {
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            className={`${styles.iconBtn} ${styles.themeMobile}`}
+            onClick={toggleTheme}
+            aria-pressed={dark}
+          >
+            Modo oscuro
+          </button>
         </nav>
 
         <div className={styles.actions}>
           <button
             type="button"
-            className={styles.iconBtn}
+            className={`${styles.iconBtn} ${styles.themeDesktop}`}
             onClick={toggleTheme}
             aria-pressed={dark}
-            aria-label="Modo oscuro"
           >
-            {dark ? 'Claro' : 'Oscuro'}
+            Modo oscuro
           </button>
           <button
             type="button"
             className={styles.iconBtn}
             onClick={openCart}
-            aria-label={totalItems > 0 ? `Carrito, ${totalItems} productos` : 'Carrito, vacío'}
+            aria-label={totalItems > 0 ? `Carrito, ${totalItems} ${totalItems === 1 ? 'producto' : 'productos'}` : 'Carrito, vacío'}
           >
             Carrito{totalItems > 0 ? ` (${totalItems})` : ''}
           </button>

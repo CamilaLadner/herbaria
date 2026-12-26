@@ -14,7 +14,7 @@ export type Pregunta = {
   titulo: string
   ayuda: string
   opcional?: boolean
-  opciones: { value: string; label: string; detalle: string }[]
+  opciones: { value: string; label: string; detalle: string; resumen?: string }[]
 }
 
 export const preguntas: Pregunta[] = [
@@ -56,8 +56,8 @@ export const preguntas: Pregunta[] = [
     titulo: '¿Convivís con gatos o perros?',
     ayuda: 'Si la respuesta es sí, solo te recomendamos plantas seguras para ellos.',
     opciones: [
-      { value: 'si', label: 'Sí', detalle: 'Solo plantas seguras para mascotas' },
-      { value: 'no', label: 'No', detalle: 'Cualquier planta está bien' },
+      { value: 'si', label: 'Sí', detalle: 'Solo plantas seguras para mascotas', resumen: 'Con mascotas' },
+      { value: 'no', label: 'No', detalle: 'Cualquier planta está bien', resumen: 'Sin mascotas' },
     ],
   },
   {
@@ -115,14 +115,14 @@ export function recomendar(r: Respuestas): Recomendacion[] {
         razones.push('Se adapta bien a ese lugar')
       }
 
-      if (r.mascotas === 'si') razones.push('Segura para gatos y perros')
-
       if (r.sensacion && p.sensacion.includes(r.sensacion)) {
         puntaje += 2
         razones.push(`Transmite ${r.sensacion.toLowerCase()}`)
       }
 
-      return { planta: p, puntaje, razones: razones.slice(0, 3) }
+      // Si convive con mascotas, la seguridad siempre se muestra como segunda razón.
+      const lista = r.mascotas === 'si' ? [razones[0], 'Segura para gatos y perros', ...razones.slice(1)] : razones
+      return { planta: p, puntaje, razones: lista.filter(Boolean).slice(0, 3) }
     })
     .sort((a, b) => b.puntaje - a.puntaje || a.planta.precio - b.planta.precio)
 }

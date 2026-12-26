@@ -49,7 +49,10 @@ export default function Test() {
     const recs = recomendar(respuestas).slice(0, 3)
     const total = recomendar(respuestas).filter((r) => r.puntaje > 0).length
     const resumen = preguntas
-      .map((q) => q.opciones.find((o) => o.value === respuestas[q.id])?.label)
+      .map((q) => {
+        const o = q.opciones.find((op) => op.value === respuestas[q.id])
+        return o?.resumen ?? o?.label
+      })
       .filter(Boolean)
 
     return (

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {}
   return {
     title: `${p.nombreCotidiano} (${p.nombreProfesional})`,
-    description: `${p.descripcion}. ${luzTexto[p.luz]}. Riego: ${riegoTexto[p.cuidado].toLowerCase()}. Llega con maceta y ficha de cuidado.`,
+    description: `${p.descripcion}. ${luzTexto[p.luz]}. Riego: ${riegoTexto[p.cuidado]}. Llega con maceta y ficha de cuidado.`,
     openGraph: { images: [p.imagen] },
   }
 }
@@ -123,7 +123,7 @@ export default async function ProductoPage({ params }: Props) {
               <summary>Cuidados paso a paso</summary>
               <ul>
                 <li>Luz: {luzTexto[p.luz].toLowerCase()}.</li>
-                <li>Riego: {riegoTexto[p.cuidado].toLowerCase()}.</li>
+                <li>Riego: {riegoTexto[p.cuidado]}.</li>
                 <li>Limpiá las hojas con un paño húmedo una vez al mes.</li>
                 <li>{p.caracteristicas.join(' · ')}.</li>
               </ul>
