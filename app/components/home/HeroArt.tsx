@@ -26,7 +26,7 @@ export default function HeroArt() {
           alt="Plantas en macetas sobre un banco de madera, junto a una cortina de lino con luz suave"
           fill
           priority
-          sizes="(max-width: 860px) min(100vw, 420px), 520px"
+          sizes="(max-width: 860px) min(100vw, 420px), 460px"
           className={styles.foto}
         />
       </div>
