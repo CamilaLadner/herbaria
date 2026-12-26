@@ -130,6 +130,15 @@ export default function Home() {
       <section id="ficha" className="section section--surface" aria-labelledby="ficha-titulo">
         <div className={`container ${styles.split}`}>
           <div className={`panel ${styles.fichaDemo}`} aria-hidden="true">
+            <div className={styles.fichaImg}>
+              <Image
+                src="/sinFondo/Peperomia_-removebg-preview.png"
+                alt=""
+                fill
+                sizes="(max-width: 860px) 80vw, 400px"
+                className={styles.contain}
+              />
+            </div>
             <p className="eyebrow">N.º 018 · Ficha de cuidado</p>
             <p className={styles.fichaName}>Peperomia</p>
             <p className="mono">Peperomia obtusifolia</p>
