@@ -10,13 +10,21 @@
 /* B · Arco: un arco verde suave detrás, las hojas salen del marco */
 .arch {
   position: absolute;
-  /* la foto ocupa del 12 % al 66 % del ancho de la imagen */
-  left: 4%;
-  right: 26%;
-  top: 6%;
+  /* El arco envuelve la foto: las esquinas de arriba quedan dentro y las hojas salen por los costados */
+  left: 10%;
+  right: 29%;
+  top: 2%;
   bottom: 0;
   border-radius: 999px 999px var(--radius) var(--radius);
   background: var(--color-sage);
+}
+
+.arcoImg {
+  position: absolute;
+  top: 14%;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .sombra {

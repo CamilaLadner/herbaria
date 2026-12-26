@@ -35,7 +35,16 @@ export default function HeroArt() {
   return (
     <div className={`${styles.media} ${styles.arco}`}>
       <span className={styles.arch} aria-hidden="true" />
-      <Image src="/hero/hojas-limpia.png" alt="" fill priority sizes="(max-width: 860px) 100vw, 560px" className={`${styles.img} ${styles.sombra}`} />
+      <div className={styles.arcoImg}>
+        <Image
+          src="/hero/hojas-limpia.png"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 860px) 100vw, 560px"
+          className={`${styles.img} ${styles.sombra}`}
+        />
+      </div>
     </div>
   )
 }
