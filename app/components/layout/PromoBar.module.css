@@ -4,8 +4,10 @@
   justify-content: center;
   gap: 1rem;
   padding: 0.5rem var(--gutter);
-  background: var(--color-surface-strong);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: 0.875rem;
+  letter-spacing: 0.02em;
   text-align: center;
 }
 

@@ -51,14 +51,20 @@
   padding: 1.125rem 1.25rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
+  background: var(--color-card);
   cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.option:hover {
+  box-shadow: var(--shadow-card);
 }
 
 .option input {
   width: 20px;
   height: 20px;
   flex: none;
-  accent-color: var(--color-ink);
+  accent-color: var(--color-accent);
 }
 
 .option > span {
@@ -67,8 +73,8 @@
 }
 
 .optionOn {
-  border: 2px solid var(--color-ink);
-  background: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  background: var(--color-sage);
 }
 
 .option:has(input:focus-visible) {
@@ -76,7 +82,7 @@
 }
 
 .optionLabel {
-  font-weight: 600;
+  font-weight: 400;
   font-size: 1.0625rem;
 }
 
@@ -134,7 +140,7 @@
 .why {
   font-family: var(--font-body);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 0.5rem;
 }
 
@@ -149,7 +155,7 @@
 }
 
 .price {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1.125rem;
 }
 

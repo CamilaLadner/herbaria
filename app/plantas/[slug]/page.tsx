@@ -62,9 +62,6 @@ export default async function ProductoPage({ params }: Props) {
                 <div className={styles.thumb}>
                   <Image src={sinFondo(p.imagen)} alt={`${p.nombreCotidiano} sin fondo, para ver su forma`} fill sizes="150px" className={styles.contain} />
                 </div>
-                <div className={`placeholder ${styles.thumb}`}>En un ambiente</div>
-                <div className={`placeholder ${styles.thumb}`}>Detalle de hoja</div>
-                <div className={`placeholder ${styles.thumb}`}>Tamaño en la mano</div>
               </div>
             </div>
 

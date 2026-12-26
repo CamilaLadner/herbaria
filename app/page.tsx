@@ -25,9 +25,9 @@ const promesas = [
 ]
 
 const notas = [
-  { tema: 'Riego', titulo: 'Cómo saber si tu planta necesita agua' },
-  { tema: 'Luz', titulo: 'Qué significa luz indirecta en un departamento' },
-  { tema: 'Mascotas', titulo: 'Plantas seguras si convivís con gatos' },
+  { tema: 'Riego', titulo: 'Cómo saber si tu planta necesita agua', img: '/nuestroProyecto/quienesSomos.jpeg' },
+  { tema: 'Luz', titulo: 'Qué significa luz indirecta en un departamento', img: '/imagenSlug/porLuzSlug.jpg' },
+  { tema: 'Mascotas', titulo: 'Plantas seguras si convivís con gatos', img: '/imagenSlug/petFriendlySlug2.jpeg' },
 ]
 
 export default function Home() {
@@ -62,7 +62,7 @@ export default function Home() {
               fill
               priority
               sizes="(max-width: 860px) 100vw, 560px"
-              className={styles.cover}
+              className={styles.contain}
             />
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function Home() {
           <ol className={`grid grid--stack-mobile ${styles.steps}`} style={{ '--cols': 3 } as React.CSSProperties}>
             {pasos.map((p) => (
               <li key={p.n} className="stack" style={{ '--stack-gap': '0.5rem' } as React.CSSProperties}>
-                <span className="mono" aria-hidden="true">
+                <span className={styles.stepNumber} aria-hidden="true">
                   {p.n}
                 </span>
                 <h3 className="h3">{p.titulo}</h3>
@@ -195,8 +195,8 @@ export default function Home() {
           <ul className={`grid grid--stack-mobile ${styles.plainList}`} style={{ '--cols': 3 } as React.CSSProperties}>
             {notas.map((n) => (
               <li key={n.titulo} className="stack" style={{ '--stack-gap': '0.75rem' } as React.CSSProperties}>
-                <div className={`placeholder ${styles.noteMedia}`} aria-hidden="true">
-                  Foto de la nota
+                <div className={styles.noteMedia}>
+                  <Image src={n.img} alt="" fill sizes="(max-width: 760px) 100vw, 380px" className={styles.cover} />
                 </div>
                 <p className="eyebrow">{n.tema}</p>
                 <h3 className="h3">{n.titulo}</h3>
@@ -207,7 +207,7 @@ export default function Home() {
       </section>
 
       {/* [8] Newsletter: único lugar del descuento */}
-      <section className="section section--surface" aria-labelledby="newsletter-titulo">
+      <section className="section section--sage" aria-labelledby="newsletter-titulo">
         <div className={`container ${styles.split}`}>
           <div className="stack" style={{ '--stack-gap': '0.5rem' } as React.CSSProperties}>
             <h2 id="newsletter-titulo" className="h2">

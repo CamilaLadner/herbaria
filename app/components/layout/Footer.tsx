@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import styles from './Footer.module.css'
 
 const columnas = [
@@ -35,6 +36,7 @@ export default function Footer() {
         <div className={styles.brand}>
           <p className={styles.name}>Herbaria</p>
           <p>Plantas elegidas para tu espacio y tu ritmo.</p>
+          <Image src="/footer5.png" alt="" width={657} height={380} className={styles.flores} />
         </div>
         {columnas.map((c) => (
           <nav key={c.titulo} aria-label={c.titulo}>

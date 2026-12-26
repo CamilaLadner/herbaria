@@ -2,13 +2,21 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .media {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
   overflow: hidden;
   background: var(--color-placeholder);
 }
@@ -22,12 +30,13 @@
   flex-direction: column;
   gap: 0.25rem;
   flex: 1;
+  padding: 1rem 1rem 1.125rem;
 }
 
 .name {
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 400;
 }
 
 /* El enlace cubre toda la tarjeta, sin anidar botones dentro de enlaces */
@@ -51,8 +60,8 @@
 }
 
 .data {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -73,5 +82,5 @@
 }
 
 .price {
-  font-weight: 600;
+  font-size: 1.0625rem;
 }

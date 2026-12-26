@@ -1,48 +1,68 @@
 /*
   HERBARIA · estilos base
   ------------------------------------------------------------------
-  Esta versión implementa la ESTRUCTURA de los bocetos con estilos
-  neutros a propósito. La identidad visual final (colores, tipografías,
-  fotos) se define cambiando los tokens de abajo, sin tocar componentes.
+  Lenguaje visual de la web publicada de Herbaria: crema, verde bosque,
+  botones verde hoja, tarjetas crema con sombra suave y Clash Display.
+  Todo sale de los tokens de abajo.
 */
 
 :root {
-  /* Color */
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f2;
-  --color-surface-strong: #e8e8e5;
-  --color-ink: #1b1b1b;
-  --color-muted: #595959; /* 7:1 sobre blanco */
-  --color-line: #d6d6d2;
-  --color-accent: #1b1b1b; /* botón principal */
-  --color-on-accent: #ffffff;
-  --color-placeholder: #dddddb;
+  /* Color: paleta de la web publicada */
+  --color-bg: #f7eee3; /* crema */
+  --color-surface: #efe3d3; /* crema un tono más oscuro, para secciones */
+  --color-card: #fbf6ef; /* tarjetas */
+  --color-surface-strong: #e6d7c2;
+  --color-ink: #043222; /* verde bosque, 12:1 sobre crema */
+  --color-muted: #45604f; /* 6:1 sobre crema */
+  --color-line: #dccdb8;
+  --color-field: #6e8066; /* borde de campos, 3,7:1 */
+  --color-accent: #2e6417; /* verde hoja de los botones */
+  --color-on-accent: #f7eee3;
+  --color-sage: #dce3cc; /* panel verde claro */
+  --color-placeholder: #e6d7c2;
+  --color-error: #b3261e;
 
-  /* Tipografía */
+  --shadow-card: 0 4px 12px rgb(4 50 34 / 0.12);
+  --shadow-card-hover: 0 10px 24px rgb(4 50 34 / 0.18);
+  --shadow-iso: drop-shadow(0 4px 12px rgb(26 48 5 / 0.55));
+
+  /* Tipografía: Clash Display en todo, como en la web publicada */
   --font-display: var(--font-clash-display), system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-body: var(--font-clash-display), system-ui, sans-serif;
+  --font-mono: var(--font-clash-display), system-ui, sans-serif;
 
   /* Espacio: las secciones respiran (pedido: calma y aire) */
   --container: 1200px;
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
   --space-section: clamp(4rem, 9vw, 7.5rem);
   --space-phrase: clamp(5.5rem, 11vw, 9rem);
-  --radius: 8px;
+  --radius: 12px;
+  --radius-btn: 8px;
 
-  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-ink);
+  /* Foco: el halo de la web publicada */
+  --focus-ring:
+    0 0 0 2px var(--color-bg),
+    0 0 0 3px color-mix(in srgb, var(--color-ink) 55%, transparent),
+    0 0 12px 3px color-mix(in srgb, var(--color-ink) 28%, transparent);
 }
 
 :root.dark {
-  --color-bg: #141414;
-  --color-surface: #1f1f1f;
-  --color-surface-strong: #2a2a2a;
-  --color-ink: #f2f2ef;
-  --color-muted: #b5b5b0;
-  --color-line: #3a3a3a;
-  --color-accent: #f2f2ef;
-  --color-on-accent: #141414;
-  --color-placeholder: #333;
+  --color-bg: #1a3005;
+  --color-surface: #22400f;
+  --color-card: #284619;
+  --color-surface-strong: #335a20;
+  --color-ink: #f6e9d9;
+  --color-muted: #cfc6b3;
+  --color-line: #3f6328;
+  --color-field: #8fa86f;
+  --color-accent: #2e6417;
+  --color-on-accent: #f6e9d9;
+  --color-sage: #284619;
+  --color-placeholder: #335a20;
+  --color-error: #ffb4ab;
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 0.35);
+  --shadow-card-hover: 0 10px 24px rgb(0 0 0 / 0.45);
+  --shadow-iso: drop-shadow(0 4px 12px rgb(246 233 217 / 0.3));
 }
 
 *,
@@ -69,6 +89,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-x: hidden;
+  transition: background-color 0.6s ease, color 0.6s ease;
 }
 
 img {
@@ -80,14 +101,21 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.1;
+  font-weight: 400;
+  line-height: 1.15;
   margin: 0;
   text-wrap: balance;
 }
 
 p {
   margin: 0;
+}
+
+/* Clash Display solo tiene peso regular: sin negritas falsas */
+strong,
+b {
+  font-weight: 500;
+  color: var(--color-ink);
 }
 
 a {
@@ -117,6 +145,10 @@ textarea {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .btn:hover,
+  :where(article, a, button):hover {
+    transform: none !important;
   }
 }
 
@@ -165,6 +197,10 @@ textarea {
   background: var(--color-surface);
 }
 
+.section--sage {
+  background: var(--color-sage);
+}
+
 .stack {
   display: flex;
   flex-direction: column;
@@ -207,7 +243,7 @@ textarea {
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -254,17 +290,24 @@ textarea {
   gap: 0.5rem;
   min-height: 48px;
   padding: 0.75rem 1.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-btn);
   border: 1.5px solid var(--color-accent);
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .btn:hover {
-  opacity: 0.88;
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn--secondary {
@@ -322,9 +365,9 @@ textarea {
 .chip[aria-pressed='true'],
 .chip[aria-selected='true'],
 .chip--on {
-  background: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-bg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .field {
@@ -341,13 +384,13 @@ textarea {
 .field input {
   min-height: 48px;
   padding: 0.625rem 0.875rem;
-  border-radius: 6px;
-  border: 1px solid #8a8a86;
-  background: var(--color-bg);
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--color-field);
+  background: var(--color-card);
 }
 
 .field input[aria-invalid='true'] {
-  border-color: #b3261e;
+  border-color: var(--color-error);
   border-width: 2px;
 }
 
@@ -358,12 +401,8 @@ textarea {
 
 .fieldError {
   font-size: 0.875rem;
-  color: #b3261e;
+  color: var(--color-error);
   font-weight: 500;
-}
-
-:root.dark .fieldError {
-  color: #ffb4ab;
 }
 
 .placeholder {
@@ -413,7 +452,11 @@ textarea {
 .checkList li::before {
   content: '✓';
   margin-right: 0.5rem;
-  color: var(--color-muted);
+  color: var(--color-accent);
+}
+
+:root.dark .checkList li::before {
+  color: var(--color-field);
 }
 
 .panel {
@@ -423,6 +466,7 @@ textarea {
 }
 
 .panel--surface {
-  background: var(--color-surface);
+  background: var(--color-card);
   border-color: transparent;
+  box-shadow: var(--shadow-card);
 }

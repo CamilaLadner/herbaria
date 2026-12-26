@@ -33,7 +33,6 @@
 
 .nav a {
   text-decoration: none;
-  font-weight: 500;
   padding: 0.5rem 0;
 }
 
@@ -49,32 +48,45 @@
 }
 
 .iconBtn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
   background: none;
   border: 0;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0.5rem 0.625rem;
-  font-weight: 500;
-  white-space: nowrap;
+  padding: 0;
+  border-radius: 999px;
   cursor: pointer;
+  transition: transform 0.15s ease;
 }
 
-.menuBtn,
-.themeMobile {
+.iconBtn:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.6875rem;
+  line-height: 18px;
+  text-align: center;
+}
+
+.menuBtn {
   display: none;
 }
 
 @media (max-width: 860px) {
   .menuBtn {
     display: inline-flex;
-  }
-  .themeDesktop {
-    display: none;
-  }
-  .themeMobile {
-    display: inline-flex;
-    margin-top: 0.75rem;
-    padding-left: 0;
-    font-size: 1.125rem;
   }
   .logo img {
     height: 30px;

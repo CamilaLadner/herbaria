@@ -60,24 +60,17 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            className={`${styles.iconBtn} ${styles.themeMobile}`}
-            onClick={toggleTheme}
-            aria-pressed={dark}
-          >
-            Modo oscuro
-          </button>
         </nav>
 
         <div className={styles.actions}>
           <button
             type="button"
-            className={`${styles.iconBtn} ${styles.themeDesktop}`}
+            className={styles.iconBtn}
             onClick={toggleTheme}
             aria-pressed={dark}
+            aria-label="Modo oscuro"
           >
-            Modo oscuro
+            {dark ? <IconoSol /> : <IconoLuna />}
           </button>
           <button
             type="button"
@@ -85,19 +78,80 @@ export default function Header() {
             onClick={openCart}
             aria-label={totalItems > 0 ? `Carrito, ${totalItems} ${totalItems === 1 ? 'producto' : 'productos'}` : 'Carrito, vacío'}
           >
-            Carrito{totalItems > 0 ? ` (${totalItems})` : ''}
+            <IconoBolsa />
+            {totalItems > 0 && (
+              <span className={styles.badge} aria-hidden="true">
+                {totalItems}
+              </span>
+            )}
           </button>
           <button
             type="button"
             className={`${styles.iconBtn} ${styles.menuBtn}`}
             aria-expanded={menuOpen}
             aria-controls="menu-principal"
+            aria-label="Menú"
             onClick={() => setMenuOpen((o) => !o)}
           >
-            {menuOpen ? 'Cerrar' : 'Menú'}
+            {menuOpen ? <IconoCerrar /> : <IconoMenu />}
           </button>
         </div>
       </div>
     </header>
+  )
+}
+
+const svg = {
+  width: 22,
+  height: 22,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.6,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+  focusable: false,
+}
+
+function IconoLuna() {
+  return (
+    <svg {...svg}>
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+    </svg>
+  )
+}
+
+function IconoSol() {
+  return (
+    <svg {...svg}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  )
+}
+
+function IconoBolsa() {
+  return (
+    <svg {...svg}>
+      <path d="M5 8h14l-1 12H6L5 8Z" />
+      <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+    </svg>
+  )
+}
+
+function IconoMenu() {
+  return (
+    <svg {...svg}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  )
+}
+
+function IconoCerrar() {
+  return (
+    <svg {...svg}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
   )
 }

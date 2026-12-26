@@ -11,7 +11,7 @@
 
 .steps [aria-current='step'] {
   color: var(--color-ink);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .layout {
@@ -32,7 +32,7 @@
 }
 
 .errorSummary {
-  border: 2px solid #b3261e;
+  border: 2px solid var(--color-error);
 }
 
 .errorSummary ul {
@@ -149,7 +149,7 @@
 
 .grand {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 500;
   padding-top: 0.5rem;
   border-top: 1px solid var(--color-line);
 }

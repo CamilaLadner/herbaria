@@ -29,27 +29,37 @@
 
 .shortcut {
   display: grid;
-  gap: 0.75rem;
   text-decoration: none;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shortcut:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.shortcut:focus-visible {
+  box-shadow: var(--focus-ring), var(--shadow-card);
+  border-radius: var(--radius);
 }
 
 .shortcutMedia {
   position: relative;
   display: block;
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
   overflow: hidden;
   background: var(--color-placeholder);
 }
 
 .shortcutLabel {
-  font-weight: 600;
-  font-size: 1.0625rem;
-}
-
-.shortcut:hover .shortcutLabel {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  padding: 1rem 1.125rem 1.125rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .split {
@@ -63,7 +73,8 @@
   aspect-ratio: 4 / 5;
   max-width: 460px;
   width: 100%;
-  background: var(--color-bg);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -76,7 +87,32 @@
 }
 
 .noteMedia {
+  position: relative;
   aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-placeholder);
+}
+
+.stepNumber {
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+:global(.dark) .stepNumber {
+  color: var(--color-field);
+}
+
+/* Como en la web publicada: la imagen a la izquierda en escritorio */
+@media (min-width: 861px) {
+  .heroMedia {
+    order: -1;
+  }
+}
+
+.heroMedia .contain {
+  object-fit: contain;
 }
 
 @media (max-width: 860px) {
