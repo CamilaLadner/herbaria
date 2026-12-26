@@ -1,0 +1,33 @@
+.media {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.img {
+  object-fit: contain;
+}
+
+/* B · Arco: un arco verde suave detrás, las hojas salen del marco */
+.arch {
+  position: absolute;
+  /* la foto ocupa del 12 % al 66 % del ancho de la imagen */
+  left: 4%;
+  right: 26%;
+  top: 6%;
+  bottom: 0;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  background: var(--color-sage);
+}
+
+.sombra {
+  filter: drop-shadow(0 14px 18px rgb(4 50 34 / 0.16)) drop-shadow(0 2px 4px rgb(4 50 34 / 0.12));
+}
+
+:global(.dark) .sombra {
+  filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.4));
+}
+
+/* A · Difuminado: la composición se funde con el fondo (el borde suave ya viene en la imagen) */
+.difuminado .img {
+  filter: saturate(1.02);
+}

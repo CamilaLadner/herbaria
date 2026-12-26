@@ -1,0 +1,41 @@
+'use client'
+
+import Image from 'next/image'
+import { useClientValue } from '../../lib/useClientValue'
+import styles from './HeroArt.module.css'
+
+type Variante = 'arco' | 'difuminado' | 'original'
+
+/**
+ * Imagen del inicio en dos tratamientos para comparar.
+ * Por defecto: arco. Para ver el otro, agregá ?hero=difuminado (o ?hero=original) a la dirección.
+ */
+export default function HeroArt() {
+  const variante = useClientValue<Variante>(() => {
+    const v = new URLSearchParams(window.location.search).get('hero')
+    return v === 'difuminado' || v === 'original' ? v : 'arco'
+  }, 'arco')
+
+  if (variante === 'difuminado') {
+    return (
+      <div className={`${styles.media} ${styles.difuminado}`}>
+        <Image src="/hero/hojas-difuminada.png" alt="" fill priority sizes="(max-width: 860px) 100vw, 560px" className={styles.img} />
+      </div>
+    )
+  }
+
+  if (variante === 'original') {
+    return (
+      <div className={styles.media}>
+        <Image src="/fondoVerde2.png" alt="" fill priority sizes="(max-width: 860px) 100vw, 560px" className={styles.img} />
+      </div>
+    )
+  }
+
+  return (
+    <div className={`${styles.media} ${styles.arco}`}>
+      <span className={styles.arch} aria-hidden="true" />
+      <Image src="/hero/hojas-limpia.png" alt="" fill priority sizes="(max-width: 860px) 100vw, 560px" className={`${styles.img} ${styles.sombra}`} />
+    </div>
+  )
+}

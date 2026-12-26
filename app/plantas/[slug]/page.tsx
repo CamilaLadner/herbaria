@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import Phrase from '../../components/Phrase'
 import PlantCard from '../../components/PlantCard'
 import CompraProducto from '../../components/producto/CompraProducto'
+import Acordeon from '../../components/producto/Acordeon'
 import {
   esParaVosSi,
   fichaRapida,
@@ -72,6 +73,11 @@ export default async function ProductoPage({ params }: Props) {
                 <h1 className="h1">{p.nombreCotidiano}</h1>
                 <p className="mono">{p.nombreProfesional}</p>
               </div>
+              <ul className={styles.tags} aria-label="Características">
+                {p.caracteristicas.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
               <p className={styles.price}>
                 {formatPrice(p.precio)} <span className="muted">· maceta y ficha incluidas</span>
               </p>
@@ -116,23 +122,19 @@ export default async function ProductoPage({ params }: Props) {
             Todo sobre tu {p.nombreCotidiano.toLowerCase()}
           </h2>
           <div className={styles.accordions}>
-            <details open>
-              <summary>Cuidados paso a paso</summary>
+            <Acordeon titulo="Cuidados paso a paso" abierto>
               <ul>
                 <li>Luz: {luzTexto[p.luz].toLowerCase()}.</li>
                 <li>Riego: {riegoTexto[p.cuidado]}.</li>
                 <li>Limpiá las hojas con un paño húmedo una vez al mes.</li>
-                <li>{p.caracteristicas.join(' · ')}.</li>
               </ul>
-            </details>
-            <details>
-              <summary>Envío y embalaje</summary>
+            </Acordeon>
+            <Acordeon titulo="Envío y embalaje">
               <p>Viaja en una caja pensada para plantas, con la maceta protegida. CABA y GBA en 48 horas.</p>
-            </details>
-            <details>
-              <summary>Cambios y garantía</summary>
+            </Acordeon>
+            <Acordeon titulo="Cambios y garantía">
               <p>Si en los primeros 30 días la planta no se adapta, escribinos: te ayudamos a recuperarla o la cambiamos.</p>
-            </details>
+            </Acordeon>
           </div>
         </div>
       </section>

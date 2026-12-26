@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Phrase from './components/Phrase'
 import NotaCard from './components/NotaCard'
+import HeroArt from './components/home/HeroArt'
 import { notas } from './lib/guia'
 import SensacionTabs from './components/home/SensacionTabs'
 import NewsletterForm from './components/home/NewsletterForm'
@@ -53,14 +54,7 @@ export default function Home() {
             <p className="eyebrow">Maceta incluida · Ficha de cuidado · Garantía 30 días</p>
           </div>
           <div className={styles.heroMedia}>
-            <Image
-              src="/fondoVerde2.png"
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 860px) 100vw, 560px"
-              className={styles.contain}
-            />
+            <HeroArt />
           </div>
         </div>
       </section>
