@@ -19,6 +19,8 @@ export type Nota = {
   titulo: string
   bajada: string
   img: string
+  /** Qué parte de la foto mostrar cuando se recorta. */
+  foco?: string
   lectura: string
   bloques: Bloque[]
   /** Filtro del catálogo que conviene abrir al terminar la nota. */
@@ -41,6 +43,7 @@ export const notas: Nota[] = [
     titulo: 'Cómo saber si tu planta necesita agua',
     bajada: 'Regar por calendario es la forma más común de ahogar una planta. Mejor mirá la tierra.',
     img: '/nuestroProyecto/quienesSomos.jpeg',
+    foco: 'center 35%',
     lectura: '3 minutos',
     bloques: [
       {
@@ -127,6 +130,7 @@ export const notas: Nota[] = [
     titulo: 'Plantas seguras si convivís con gatos',
     bajada: 'Muchas plantas de interior son tóxicas para gatos y perros. Estas no.',
     img: '/imagenSlug/petFriendlySlug2.jpeg',
+    foco: 'center 80%',
     lectura: '2 minutos',
     bloques: [
       {

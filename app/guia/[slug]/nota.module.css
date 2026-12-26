@@ -4,9 +4,13 @@
   max-width: calc(46rem + 2 * var(--gutter));
 }
 
+.coverWrap {
+  max-width: calc(46rem + 2 * var(--gutter));
+}
+
 .cover {
   position: relative;
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--color-placeholder);
@@ -20,7 +24,7 @@
 .body {
   display: grid;
   gap: 2.5rem;
-  max-width: calc(42rem + 2 * var(--gutter));
+  max-width: calc(46rem + 2 * var(--gutter));
 }
 
 .block {
@@ -52,5 +56,8 @@
 @media (max-width: 760px) {
   .cover {
     aspect-ratio: 4 / 3;
+  }
+  .coverWrap {
+    padding-inline: var(--gutter);
   }
 }

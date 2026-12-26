@@ -9,7 +9,14 @@ export default function NotaCard({ nota, headingLevel = 3 }: { nota: Nota; headi
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <Image src={nota.img} alt="" fill sizes="(max-width: 760px) 100vw, 380px" className={styles.img} />
+        <Image
+          src={nota.img}
+          alt=""
+          fill
+          sizes="(max-width: 760px) 100vw, 380px"
+          className={styles.img}
+          style={{ objectPosition: nota.foco ?? 'center' }}
+        />
       </div>
       <div className={styles.body}>
         <p className="eyebrow">

@@ -44,9 +44,17 @@ export default async function NotaPage({ params }: Props) {
           </div>
         </header>
 
-        <div className="container">
+        <div className={`container ${styles.coverWrap}`}>
           <div className={styles.cover}>
-            <Image src={n.img} alt="" fill priority sizes="(max-width: 860px) 100vw, 1000px" className={styles.coverImg} />
+            <Image
+              src={n.img}
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 860px) 100vw, 736px"
+              className={styles.coverImg}
+              style={{ objectPosition: n.foco ?? 'center' }}
+            />
           </div>
         </div>
 
