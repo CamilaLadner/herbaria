@@ -1,0 +1,179 @@
+.quiz {
+  max-width: calc(800px + 2 * var(--gutter));
+  display: grid;
+  gap: 2rem;
+}
+
+.progress {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-surface-strong);
+}
+
+.track > div {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-ink);
+}
+
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.fieldset legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+}
+
+.fieldset h1:focus {
+  outline: none;
+}
+
+.options {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--color-ink);
+}
+
+.option > span {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.optionOn {
+  border: 2px solid var(--color-ink);
+  background: var(--color-surface);
+}
+
+.option:has(input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.optionLabel {
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.summary {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.summary .chip {
+  cursor: default;
+}
+
+.linkBtn {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.resultImg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-placeholder);
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.why {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.resultFoot {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.more {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.resultTitle:focus {
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--color-bg);
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .actions > * {
+    flex: 1;
+  }
+}

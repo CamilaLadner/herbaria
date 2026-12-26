@@ -1,0 +1,20 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.5rem var(--gutter);
+  background: var(--color-surface-strong);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.close {
+  background: none;
+  border: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  min-width: 32px;
+  min-height: 32px;
+  cursor: pointer;
+}

@@ -1,0 +1,168 @@
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.steps [aria-current='step'] {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 420px);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.125rem 1rem;
+}
+
+.fields > :not(.half) {
+  grid-column: 1 / -1;
+}
+
+.errorSummary {
+  border: 2px solid #b3261e;
+}
+
+.errorSummary ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.delivery {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.delivery legend {
+  margin-bottom: 0.75rem;
+}
+
+.deliveryOption {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.875rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.deliveryOption input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-ink);
+}
+
+.deliveryOn {
+  border: 2px solid var(--color-ink);
+}
+
+.deliveryOption:has(input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.deliveryText {
+  display: grid;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.summary {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.items li > span:nth-child(2) {
+  display: grid;
+}
+
+.thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.codeRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.codeRow input {
+  flex: 1;
+  min-width: 0;
+}
+
+.totals {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.totals dd {
+  margin: 0;
+}
+
+.grand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    position: static;
+    order: -1;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

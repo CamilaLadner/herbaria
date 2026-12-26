@@ -139,6 +139,20 @@ Herbaria busca diferenciarse a través de:
 
 ---
 
+# 🔁 Rediseño 2027 (rama `rediseno-estructura`)
+
+Esta versión implementa la nueva estructura aprobada en los bocetos de Figma. Los estilos son neutros a propósito: la identidad visual final se aplica cambiando los tokens de `app/globals.css`.
+
+* **Encontrá tu planta** (`/encontra-tu-planta`): test de 5 preguntas que recomienda 3 plantas y explica por qué. Reemplaza la recomendación al azar.
+* **Catálogo** (`/plantas`): filtros por luz, cuidado, mascotas, tamaño y sensación, con varias opciones por grupo, contador por opción y filtros guardados en la URL.
+* **Ficha de producto** (`/plantas/[slug]`): una página por planta, con título y descripción propios, "Es para vos si…", ficha rápida, maceta y plantas parecidas.
+* **Compra** (`/compra`): carrito lateral, formulario de envío con errores accesibles, código de descuento y confirmación. Es simulada: no se cobra nada.
+* **Accesibilidad**: aviso fijo en lugar de marquesina, respeto de "reducir movimiento", carrito y filtros mobile con `<dialog>` nativo (foco retenido y devuelto), sin contenido oculto hasta que corre JavaScript.
+* **SEO**: metadatos por página, `sitemap.xml`, `robots.txt` y redirecciones desde las páginas viejas.
+* Se marcaron como no aptas para mascotas la lavanda, la menta y el coleo (tóxicas para gatos y perros según la ASPCA).
+
+---
+
 # ✨ Funcionalidades
 
 * Landing page moderna

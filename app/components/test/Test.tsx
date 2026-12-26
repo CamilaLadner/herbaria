@@ -1,0 +1,212 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useCart } from '../../context/CartContext'
+import { formatPrice, plantaSlug } from '../../lib/catalogo'
+import {
+  etiquetasResultado,
+  preguntas,
+  recomendar,
+  urlCatalogoDesde,
+  type Respuestas,
+} from '../../lib/test'
+import styles from './Test.module.css'
+
+export default function Test() {
+  const { addItem } = useCart()
+  const [paso, setPaso] = useState(0)
+  const [respuestas, setRespuestas] = useState<Respuestas>({})
+  const [error, setError] = useState(false)
+  const [terminado, setTerminado] = useState(false)
+  const titulo = useRef<HTMLHeadingElement>(null)
+
+  // Al cambiar de pantalla, el foco va al título para que se anuncie la nueva pregunta.
+  const primeraVez = useRef(true)
+  useEffect(() => {
+    if (primeraVez.current) {
+      primeraVez.current = false
+      return
+    }
+    titulo.current?.focus()
+  }, [paso, terminado])
+
+  const p = preguntas[paso]
+  const valor = respuestas[p.id]
+
+  const siguiente = () => {
+    if (!valor && !p.opcional) {
+      setError(true)
+      return
+    }
+    setError(false)
+    if (paso < preguntas.length - 1) setPaso(paso + 1)
+    else setTerminado(true)
+  }
+
+  if (terminado) {
+    const recs = recomendar(respuestas).slice(0, 3)
+    const total = recomendar(respuestas).filter((r) => r.puntaje > 0).length
+    const resumen = preguntas
+      .map((q) => q.opciones.find((o) => o.value === respuestas[q.id])?.label)
+      .filter(Boolean)
+
+    return (
+      <section className="section" aria-labelledby="resultado-titulo">
+        <div className="container stack" style={{ '--stack-gap': '2.5rem' } as React.CSSProperties}>
+          <div className="stack">
+            <h1 id="resultado-titulo" className={`h1 ${styles.resultTitle}`} tabIndex={-1} ref={titulo}>
+              Estas 3 plantas van a estar bien con vos
+            </h1>
+            <div className="btnRow" style={{ alignItems: 'center' }}>
+              <ul className={styles.summary} aria-label="Tus respuestas">
+                {resumen.map((r) => (
+                  <li key={r} className="chip">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                className={styles.linkBtn}
+                onClick={() => {
+                  setTerminado(false)
+                  setPaso(0)
+                }}
+              >
+                Editar respuestas
+              </button>
+            </div>
+          </div>
+
+          <ol className={`grid grid--stack-mobile ${styles.results}`} style={{ '--cols': 3 } as React.CSSProperties}>
+            {recs.map((r, i) => (
+              <li key={r.planta.id} className={`panel ${styles.result}`}>
+                <p className="eyebrow">{etiquetasResultado[i]}</p>
+                <div className={styles.resultImg}>
+                  <Image src={r.planta.imagen} alt="" fill sizes="(max-width: 760px) 100vw, 380px" className={styles.cover} />
+                </div>
+                <h2 className="h3">{r.planta.nombreCotidiano}</h2>
+                <p className="mono">{r.planta.nombreProfesional}</p>
+                <h3 className={styles.why}>Por qué te la recomendamos</h3>
+                <ul className="checkList">
+                  {r.razones.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <div className={styles.resultFoot}>
+                  <p className={styles.price}>{formatPrice(r.planta.precio)}</p>
+                  <div className="btnRow">
+                    <Link href={`/plantas/${plantaSlug(r.planta)}`} className="btn btn--secondary btn--small">
+                      Ver ficha<span className="visually-hidden"> de {r.planta.nombreCotidiano}</span>
+                    </Link>
+                    <button type="button" className="btn btn--small" onClick={() => addItem(r.planta)}>
+                      Agregar<span className="visually-hidden"> {r.planta.nombreCotidiano} al carrito</span>
+                    </button>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className={`panel panel--surface ${styles.more}`}>
+            <div>
+              <h2 className="h3">¿Ninguna te convence?</h2>
+              <p className="muted">
+                {total > 3
+                  ? `Hay ${total - 3} plantas más que también encajan con tus respuestas.`
+                  : 'Mirá el catálogo con los filtros que salen de tus respuestas.'}
+              </p>
+            </div>
+            <Link href={urlCatalogoDesde(respuestas)} className="btn btn--secondary">
+              Verlas en el catálogo
+            </Link>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section className="section" aria-labelledby="pregunta-titulo">
+      <div className={`container ${styles.quiz}`}>
+        <div className={styles.progress}>
+          <p className="eyebrow" id="progreso">
+            Pregunta {paso + 1} de {preguntas.length}
+          </p>
+          <div
+            className={styles.track}
+            role="progressbar"
+            aria-labelledby="progreso"
+            aria-valuemin={1}
+            aria-valuemax={preguntas.length}
+            aria-valuenow={paso + 1}
+          >
+            <div style={{ width: `${((paso + 1) / preguntas.length) * 100}%` }} />
+          </div>
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            siguiente()
+          }}
+          className="stack"
+          style={{ '--stack-gap': '1.5rem' } as React.CSSProperties}
+        >
+          <fieldset className={styles.fieldset} aria-describedby={error ? 'pregunta-error' : 'pregunta-ayuda'}>
+            <legend>
+              <h1 id="pregunta-titulo" className="h2" tabIndex={-1} ref={titulo}>
+                {p.titulo}
+              </h1>
+            </legend>
+            <p id="pregunta-ayuda" className="lead">
+              {p.ayuda}
+            </p>
+            {error && (
+              <p id="pregunta-error" className="fieldError" role="alert">
+                Elegí una opción para seguir.
+              </p>
+            )}
+            <div className={styles.options}>
+              {p.opciones.map((o) => (
+                <label key={o.value} className={`${styles.option} ${valor === o.value ? styles.optionOn : ''}`}>
+                  <input
+                    type="radio"
+                    name={p.id}
+                    value={o.value}
+                    checked={valor === o.value}
+                    onChange={() => {
+                      setRespuestas({ ...respuestas, [p.id]: o.value })
+                      setError(false)
+                    }}
+                  />
+                  <span>
+                    <span className={styles.optionLabel}>{o.label}</span>
+                    <span className="muted">{o.detalle}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className={styles.actions}>
+            {paso > 0 ? (
+              <button type="button" className="btn btn--secondary" onClick={() => setPaso(paso - 1)}>
+                Anterior
+              </button>
+            ) : (
+              <Link href="/" className="btn btn--secondary">
+                Salir
+              </Link>
+            )}
+            <button type="submit" className="btn">
+              {paso === preguntas.length - 1 ? (valor ? 'Ver mis plantas' : 'Saltear y ver mis plantas') : 'Siguiente'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  )
+}

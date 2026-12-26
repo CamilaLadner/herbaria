@@ -1,5 +1,3 @@
-import React from 'react';
-
 export interface Planta {
   id: string;
   nombreProfesional: string;
@@ -91,7 +89,7 @@ const plantasBase: Planta[] = [
     sensacion: ['Calma', 'Relax'],
     cuidado: 'Intermedio',
     luz: 'Mucha luz natural',
-    petFriendly: true,
+    petFriendly: false, // Tóxica para gatos y perros según la lista de la ASPCA
     descripcion: 'Planta aromática que promueve la relajación y el sueño',
     caracteristicas: ['Aroma relajante', 'Repelente natural', 'Flores decorativas'],
     imagen: '/plants/Lavanda.jpg',
@@ -107,7 +105,7 @@ const plantasBase: Planta[] = [
     sensacion: ['Frescura', 'Energía'],
     cuidado: 'Fácil',
     luz: 'Luz media',
-    petFriendly: true,
+    petFriendly: false, // Tóxica para gatos y perros según la lista de la ASPCA
     descripcion: 'Hierba aromática ideal para cocina y té',
     caracteristicas: ['Crecimiento rápido', 'Aroma refrescante', 'Uso culinario'],
     imagen: '/plants/menta.jpg',
@@ -251,7 +249,7 @@ const plantasBase: Planta[] = [
     sensacion: ['Vitalidad', 'Energía'],
     cuidado: 'Fácil',
     luz: 'Luz media',
-    petFriendly: true,
+    petFriendly: false, // Tóxica para gatos y perros según la lista de la ASPCA
     descripcion: 'Planta con hojas coloridas que añade vida a cualquier espacio',
     caracteristicas: ['Hojas coloridas', 'Fácil cuidado', 'Versátil'],
     imagen: '/plants/Coleo.jpg',
@@ -751,12 +749,9 @@ export const seccionesPlantas: SeccionPlantas[] = [
       {
         nombre: 'Apta para mascotas',
         plantas: [
-          getPlantaById('4'), // Lavanda
-          getPlantaById('5'), // Menta
           getPlantaById('6'), // Cinta
           getPlantaById('9'), // Romero
           getPlantaById('12'), // Albahaca
-          getPlantaById('14'), // Coleo
           getPlantaById('15'), // Calathea
           getPlantaById('16'), // Árbol del dinero
           getPlantaById('18') // Peperomia
