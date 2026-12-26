@@ -4,22 +4,38 @@ import Image from 'next/image'
 import { useClientValue } from '../../lib/useClientValue'
 import styles from './HeroArt.module.css'
 
-type Variante = 'arco' | 'difuminado' | 'original'
+type Variante = 'arco' | 'arco-foto' | 'difuminado' | 'original'
 
 /**
  * Imagen del inicio en dos tratamientos para comparar.
- * Por defecto: arco. Para ver el otro, agregá ?hero=difuminado (o ?hero=original) a la dirección.
+ * Por defecto: arco. Para comparar, agregá ?hero=arco-foto, ?hero=difuminado o ?hero=original a la dirección.
  */
 export default function HeroArt() {
   const variante = useClientValue<Variante>(() => {
     const v = new URLSearchParams(window.location.search).get('hero')
-    return v === 'difuminado' || v === 'original' ? v : 'arco'
+    return v === 'arco-foto' || v === 'difuminado' || v === 'original' ? v : 'arco'
   }, 'arco')
 
   if (variante === 'difuminado') {
     return (
       <div className={`${styles.media} ${styles.difuminado}`}>
         <Image src="/hero/hojas-difuminada.png" alt="" fill priority sizes="(max-width: 860px) 100vw, 560px" className={styles.img} />
+      </div>
+    )
+  }
+
+  if (variante === 'arco-foto') {
+    // La foto recortada en arco; la hoja de arriba a la derecha queda entera por encima
+    return (
+      <div className={styles.media}>
+        <Image
+          src="/hero/hojas-arco.png"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 860px) 100vw, 560px"
+          className={`${styles.img} ${styles.sombra}`}
+        />
       </div>
     )
   }
