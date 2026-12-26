@@ -24,7 +24,7 @@ const columnas = [
     titulo: 'Herbaria',
     links: [
       { href: '/#ficha', label: 'La ficha de cuidado' },
-      { href: '/#guia', label: 'Guía de cuidados' },
+      { href: '/guia', label: 'Guía de cuidados' },
     ],
   },
 ]

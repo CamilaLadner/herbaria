@@ -56,7 +56,7 @@ export default function SensacionTabs() {
           </button>
         ))}
       </div>
-      <div role="tabpanel" id="panel-sensacion" aria-labelledby={`tab-${slugify(s.nombre)}`} className="stack">
+      <div key={s.nombre} role="tabpanel" id="panel-sensacion" aria-labelledby={`tab-${slugify(s.nombre)}`} className="stack animIn">
         <p className="lead">{s.texto}</p>
         <div className="grid" style={{ '--cols': 4 } as React.CSSProperties}>
           {lista.slice(0, 4).map((p) => (

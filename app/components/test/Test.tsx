@@ -85,7 +85,7 @@ export default function Test() {
 
           <ol className={`grid grid--stack-mobile ${styles.results}`} style={{ '--cols': 3 } as React.CSSProperties}>
             {recs.map((r, i) => (
-              <li key={r.planta.id} className={`panel ${styles.result}`}>
+              <li key={r.planta.id} className={`panel ${styles.result} animIn`} style={{ animationDelay: `${i * 120}ms` }}>
                 <p className="eyebrow">{etiquetasResultado[i]}</p>
                 <div className={styles.resultImg}>
                   <Image src={r.planta.imagen} alt="" fill sizes="(max-width: 760px) 100vw, 380px" className={styles.cover} />
@@ -158,7 +158,7 @@ export default function Test() {
           className="stack"
           style={{ '--stack-gap': '1.5rem' } as React.CSSProperties}
         >
-          <fieldset className={styles.fieldset} aria-describedby={error ? 'pregunta-error' : 'pregunta-ayuda'}>
+          <fieldset key={paso} className={`${styles.fieldset} animIn`} aria-describedby={error ? 'pregunta-error' : 'pregunta-ayuda'}>
             <legend>
               <h1 id="pregunta-titulo" className="h2" tabIndex={-1} ref={titulo}>
                 {p.titulo}

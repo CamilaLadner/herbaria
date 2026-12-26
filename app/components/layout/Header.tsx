@@ -11,7 +11,7 @@ import styles from './Header.module.css'
 const links = [
   { href: '/plantas', label: 'Plantas' },
   { href: '/encontra-tu-planta', label: 'Encontrá tu planta' },
-  { href: '/#guia', label: 'Guía de cuidados' },
+  { href: '/guia', label: 'Guía de cuidados' },
 ]
 
 export default function Header() {
@@ -52,7 +52,7 @@ export default function Header() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  aria-current={pathname === l.href ? 'page' : undefined}
+                  aria-current={pathname === l.href || pathname.startsWith(l.href + '/') ? 'page' : undefined}
                   onClick={() => setMenuOpen(false)}
                 >
                   {l.label}

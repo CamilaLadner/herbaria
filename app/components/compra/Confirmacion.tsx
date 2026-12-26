@@ -47,7 +47,7 @@ export default function Confirmacion() {
           ))}
         </ol>
         <div className="btnRow btnRow--stack-mobile">
-          <Link href="/#guia" className="btn">
+          <Link href="/guia" className="btn">
             Ver la guía de cuidados
           </Link>
           <Link href="/plantas" className="btn btn--secondary">

@@ -24,7 +24,7 @@
 
   --shadow-card: 0 4px 12px rgb(4 50 34 / 0.12);
   --shadow-card-hover: 0 10px 24px rgb(4 50 34 / 0.18);
-  --shadow-iso: drop-shadow(0 4px 12px rgb(26 48 5 / 0.55));
+  --shadow-iso: drop-shadow(0 4px 12px rgb(26 48 5 / 0.85));
 
   /* Tipografía: Clash Display en todo, como en la web publicada */
   --font-display: var(--font-clash-display), system-ui, sans-serif;
@@ -137,6 +137,60 @@ textarea {
   border-radius: 4px;
 }
 
+/* ---------- Movimiento suave ---------- */
+
+a,
+.chip,
+.textLink {
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.btn--secondary:hover {
+  background: var(--color-ink);
+  color: var(--color-bg);
+  opacity: 1;
+}
+
+.chip:hover {
+  border-color: var(--color-accent);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animIn {
+  animation: fadeUp 0.5s ease both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js main section,
+  .js [data-reveal]:not([data-reveal='sides']) {
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js main section:not(.is-visible),
+  .js [data-reveal]:not([data-reveal='sides']):not(.is-visible) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
 /* Respeta "reducir movimiento" del sistema */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -214,6 +268,12 @@ textarea {
   gap: 1rem;
   flex-wrap: wrap;
   margin-bottom: 2.5rem;
+}
+
+.plainList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .grid {

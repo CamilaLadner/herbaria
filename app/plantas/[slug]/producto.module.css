@@ -93,6 +93,30 @@
   color: var(--color-muted);
 }
 
+.accordions details[open] > :not(summary) {
+  animation: fadeUp 0.35s ease;
+}
+
+.accordions summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.accordions details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.accordions summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordions summary {
+  list-style: none;
+}
+
 @media (max-width: 860px) {
   .main {
     grid-template-columns: 1fr;

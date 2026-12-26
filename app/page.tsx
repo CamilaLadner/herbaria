@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Phrase from './components/Phrase'
+import NotaCard from './components/NotaCard'
+import { notas } from './lib/guia'
 import SensacionTabs from './components/home/SensacionTabs'
 import NewsletterForm from './components/home/NewsletterForm'
 import styles from './page.module.css'
@@ -24,11 +26,6 @@ const promesas = [
   { titulo: 'Te acompañamos', texto: 'Consultas de cuidado por WhatsApp, también después de comprar.' },
 ]
 
-const notas = [
-  { tema: 'Riego', titulo: 'Cómo saber si tu planta necesita agua', img: '/nuestroProyecto/quienesSomos.jpeg' },
-  { tema: 'Luz', titulo: 'Qué significa luz indirecta en un departamento', img: '/imagenSlug/porLuzSlug.jpg' },
-  { tema: 'Mascotas', titulo: 'Plantas seguras si convivís con gatos', img: '/imagenSlug/petFriendlySlug2.jpeg' },
-]
 
 export default function Home() {
   return (
@@ -101,7 +98,7 @@ export default function Home() {
               Ver todos los filtros →
             </Link>
           </div>
-          <ul className={`grid ${styles.plainList}`} style={{ '--cols': 4 } as React.CSSProperties}>
+          <ul className={`grid ${styles.plainList} ${styles.shortcuts}`} style={{ '--cols': 4 } as React.CSSProperties}>
             {atajos.map((a) => (
               <li key={a.titulo}>
                 <Link href={a.href} className={styles.shortcut}>
@@ -199,16 +196,14 @@ export default function Home() {
             <h2 id="guia-titulo" className="h2">
               Guía de cuidados
             </h2>
-            <p className="mono">Notas en preparación</p>
+            <Link href="/guia" className="textLink">
+              Ver toda la guía →
+            </Link>
           </div>
-          <ul className={`grid grid--stack-mobile ${styles.plainList}`} style={{ '--cols': 3 } as React.CSSProperties}>
+          <ul className="grid grid--stack-mobile plainList" style={{ '--cols': 3 } as React.CSSProperties}>
             {notas.map((n) => (
-              <li key={n.titulo} className="stack" style={{ '--stack-gap': '0.75rem' } as React.CSSProperties}>
-                <div className={styles.noteMedia}>
-                  <Image src={n.img} alt="" fill sizes="(max-width: 760px) 100vw, 380px" className={styles.cover} />
-                </div>
-                <p className="eyebrow">{n.tema}</p>
-                <h3 className="h3">{n.titulo}</h3>
+              <li key={n.slug}>
+                <NotaCard nota={n} />
               </li>
             ))}
           </ul>

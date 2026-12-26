@@ -6,6 +6,7 @@ import PromoBar from './components/layout/PromoBar'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import CartDrawer from './components/layout/CartDrawer'
+import Reveal from './components/Reveal'
 import { CartProvider } from './context/CartContext'
 
 const clashDisplay = localFont({
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <Footer />
           <CartDrawer />
+          <Reveal />
         </CartProvider>
       </body>
     </html>
