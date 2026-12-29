@@ -1,28 +1,59 @@
+/* Aviso discreto: tono crema de la paleta, texto chico y un solo link. */
 .bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  padding: 0.5rem var(--gutter);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
+  padding: 0.4rem calc(var(--gutter) + 2rem);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
   text-align: center;
 }
 
+.text {
+  margin: 0;
+}
+
+.link {
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.sep {
+  margin-inline: 0.5rem;
+}
+
 .close {
+  position: absolute;
+  right: calc(var(--gutter) - 0.5rem);
+  top: 50%;
+  transform: translateY(-50%);
   background: none;
   border: 0;
-  font-size: 1.25rem;
+  color: var(--color-muted);
+  font-size: 1rem;
   line-height: 1;
   min-width: 32px;
   min-height: 32px;
   cursor: pointer;
 }
 
-.link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.close:hover {
+  color: var(--color-ink);
+}
+
+@media (max-width: 760px) {
+  .extra {
+    display: none;
+  }
 }
