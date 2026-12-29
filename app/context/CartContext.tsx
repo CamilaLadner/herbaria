@@ -74,14 +74,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setIsOpen(true)
   }, [])
 
+  // Al quitar o cambiar cantidades, el aviso "Agregaste…" ya no corresponde.
   const removeLine = useCallback((key: string) => {
     setLines((prev) => prev.filter((l) => l.key !== key))
+    setLastAdded(null)
   }, [])
 
   const setQuantity = useCallback(
     (key: string, quantity: number) => {
       if (quantity < 1) return removeLine(key)
       setLines((prev) => prev.map((l) => (l.key === key ? { ...l, quantity } : l)))
+      setLastAdded(null)
     },
     [removeLine]
   )
