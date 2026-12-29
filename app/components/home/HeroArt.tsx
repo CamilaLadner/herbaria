@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import bancoMadera from '../../../public/hero/banco-madera.jpg'
 import { useClientValue } from '../../lib/useClientValue'
 import styles from './HeroArt.module.css'
 
@@ -22,7 +23,8 @@ export default function HeroArt() {
     return (
       <div className={styles.fotoMarco}>
         <Image
-          src="https://images.unsplash.com/photo-1633169744241-a4323857e7dc"
+          src={bancoMadera}
+          placeholder="blur"
           alt="Plantas en macetas sobre un banco de madera, junto a una cortina de lino con luz suave"
           fill
           priority
