@@ -169,13 +169,14 @@ export default function Checkout() {
               {lines.map((l) => (
                 <li key={l.key}>
                   <Image src={l.planta.imagen} alt="" width={56} height={56} className={styles.thumb} />
-                  <span>
+                  <span className={styles.itemInfo}>
                     <strong>{l.planta.nombreCotidiano}</strong>
+                    <span className="muted">Maceta {macetas.find((m) => m.id === l.maceta)?.label.toLowerCase()}</span>
                     <span className="muted">
-                      Maceta {macetas.find((m) => m.id === l.maceta)?.label.toLowerCase()} · x{l.quantity}
+                      {l.quantity} {l.quantity === 1 ? 'unidad' : 'unidades'}
                     </span>
                   </span>
-                  <span>{formatPrice(precioLinea(l))}</span>
+                  <span className={styles.itemPrice}>{formatPrice(precioLinea(l))}</span>
                 </li>
               ))}
             </ul>
