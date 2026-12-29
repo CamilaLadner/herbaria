@@ -15,7 +15,8 @@ export default function PromoBar() {
   return (
     <div className={styles.bar} role="region" aria-label="Aviso">
       <p className={styles.text}>
-        <span>15% en tu primera compra con el código que te damos al suscribirte.</span>{' '}
+        <span className={styles.largo}>15% en tu primera compra con el código que te damos al suscribirte.</span>
+        <span className={styles.corto}>15% en tu primera compra al suscribirte.</span>{' '}
         <Link href="/#suscribirte" className={styles.link}>
           Suscribite
         </Link>

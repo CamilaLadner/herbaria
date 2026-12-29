@@ -52,8 +52,18 @@
   color: var(--color-ink);
 }
 
+
+.corto {
+  display: none;
+}
+
 @media (max-width: 760px) {
-  .extra {
+  .extra,
+  .largo {
     display: none;
+  }
+
+  .corto {
+    display: inline;
   }
 }
