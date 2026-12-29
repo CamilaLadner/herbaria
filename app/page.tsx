@@ -32,11 +32,11 @@ export default function Home() {
   return (
     <>
       {/* [1] Hero: promesa y una acción principal. En mobile el texto va primero. */}
-      <section className="section" aria-labelledby="hero-titulo">
+      <section className={styles.heroSection} aria-labelledby="hero-titulo">
         <div className={`container ${styles.hero}`}>
-          <div className="stack" style={{ '--stack-gap': '1.5rem' } as React.CSSProperties}>
+          <div className={`stack ${styles.heroText}`}>
             <p className="eyebrow">Vivero online · Buenos Aires</p>
-            <h1 id="hero-titulo" className="h1">
+            <h1 id="hero-titulo" className={`h1 ${styles.heroTitle}`}>
               La planta justa para tu espacio y tu ritmo.
             </h1>
             <p className="lead">

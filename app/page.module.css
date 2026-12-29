@@ -1,3 +1,16 @@
+/* El inicio entra completo en la primera pantalla: poco aire arriba y tamaños atados al alto. */
+.heroSection {
+  padding-block: clamp(1.5rem, 4svh, 3rem) clamp(2.5rem, 6svh, 4.5rem);
+}
+
+.heroText {
+  --stack-gap: clamp(0.875rem, 2.2svh, 1.5rem);
+}
+
+.heroTitle {
+  font-size: clamp(2.25rem, min(5vw, 7svh), 3.75rem);
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1fr minmax(0, 560px);

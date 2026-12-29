@@ -45,7 +45,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   /* Alto contenido para que el arco entero entre en pantallas de notebook */
-  max-width: min(460px, 62svh);
+  max-width: min(460px, 56svh);
   margin-inline: auto;
   border-radius: 999px 999px var(--radius) var(--radius);
   overflow: hidden;
