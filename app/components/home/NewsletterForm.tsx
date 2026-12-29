@@ -1,17 +1,39 @@
 'use client'
 
 import { useState } from 'react'
+import { CODIGO_DESCUENTO } from '../../lib/catalogo'
+import styles from './NewsletterForm.module.css'
 
 /** Formulario de suscripción. Proyecto conceptual: no envía datos a ningún servidor. */
 export default function NewsletterForm() {
   const [enviado, setEnviado] = useState(false)
   const [error, setError] = useState('')
+  const [copiado, setCopiado] = useState(false)
 
   if (enviado) {
     return (
-      <p role="status" className="lead">
-        Listo. Tu código es <strong>RAICES</strong>: usalo al pagar para tener 15% de descuento.
-      </p>
+      <div role="status" className={`panel panel--surface ${styles.exito}`}>
+        <p className={styles.titulo}>¡Gracias por sumarte!</p>
+        <p>Este es tu código de 15% para la primera compra:</p>
+        <div className={styles.codigoRow}>
+          <span className={styles.codigo}>{CODIGO_DESCUENTO}</span>
+          <button
+            type="button"
+            className="btn btn--secondary btn--small"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(CODIGO_DESCUENTO)
+                setCopiado(true)
+              } catch {
+                setCopiado(false)
+              }
+            }}
+          >
+            {copiado ? 'Copiado' : 'Copiar código'}
+          </button>
+        </div>
+        <p className="fieldHint">Escribilo al pagar, en el campo «Código de descuento».</p>
+      </div>
     )
   }
 

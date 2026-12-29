@@ -205,13 +205,13 @@ export default function Home() {
       </section>
 
       {/* [8] Newsletter: único lugar del descuento */}
-      <section className="section section--sage" aria-labelledby="newsletter-titulo">
+      <section id="suscribirte" className="section section--sage" aria-labelledby="newsletter-titulo" style={{ scrollMarginTop: '80px' }}>
         <div className={`container ${styles.split}`}>
           <div className="stack" style={{ '--stack-gap': '0.5rem' } as React.CSSProperties}>
             <h2 id="newsletter-titulo" className="h2">
               15% en tu primera compra
             </h2>
-            <p className="muted">Sumate y recibí un consejo de cuidado por mes. Sin spam.</p>
+            <p className="muted">Suscribite y te damos el código al instante. Además, un consejo de cuidado por mes. Sin spam.</p>
           </div>
           <NewsletterForm />
         </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useClientValue } from '../../lib/useClientValue'
 import styles from './PromoBar.module.css'
 
@@ -13,7 +14,12 @@ export default function PromoBar() {
 
   return (
     <div className={styles.bar} role="region" aria-label="Aviso">
-      <p>15% en tu primera compra al suscribirte · Envío gratis desde $ 15.000</p>
+      <p>
+        <Link href="/#suscribirte" className={styles.link}>
+          Suscribite y recibí un código de 15% para tu primera compra
+        </Link>{' '}
+        · Envío gratis desde $ 15.000
+      </p>
       <button
         type="button"
         className={styles.close}

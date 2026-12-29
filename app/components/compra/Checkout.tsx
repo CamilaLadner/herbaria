@@ -201,6 +201,15 @@ export default function Checkout() {
               <p id="codigo-msg" className={codigoAplicado ? 'fieldHint' : 'fieldError'} aria-live="polite">
                 {codigoMsg}
               </p>
+              {!codigoAplicado && (
+                <p className="fieldHint">
+                  ¿No tenés código?{' '}
+                  <Link href="/#suscribirte" className="textLink">
+                    Suscribite y te damos uno de 15%
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
 
             <dl className={styles.totals}>

@@ -20,3 +20,9 @@
   min-height: 32px;
   cursor: pointer;
 }
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
