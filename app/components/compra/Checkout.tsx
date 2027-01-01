@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -20,7 +20,14 @@ const campos: Campo[] = [
   { id: 'telefono', label: 'Teléfono (opcional)', autoComplete: 'tel', type: 'tel', optional: true, hint: 'Por si el envío no te encuentra.' },
 ]
 
-/** Paso de envío. Proyecto conceptual: no se cobra ni se guardan datos fuera del navegador. */
+const FORM_KEY = 'herbaria-compra'
+
+type Guardado = { valores: Record<string, string>; entrega: 'domicilio' | 'retiro'; codigoAplicado: boolean }
+
+/**
+ * Datos de envío y confirmación. Proyecto conceptual: no hay paso de pago,
+ * no se cobra ni se guardan datos fuera del navegador.
+ */
 export default function Checkout() {
   const { lines, totalPrice, clearCart } = useCart()
   const router = useRouter()
@@ -30,6 +37,58 @@ export default function Checkout() {
   const [codigoMsg, setCodigoMsg] = useState('')
   const [errores, setErrores] = useState<Record<string, string>>({})
   const resumenError = useRef<HTMLDivElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+  const hayLineas = lines.length > 0
+
+  // Lo que escribiste se guarda en la pestaña: si salís a buscar algo y volvés, sigue ahí.
+  useEffect(() => {
+    if (!hayLineas || !formRef.current) return
+    try {
+      const raw = sessionStorage.getItem(FORM_KEY)
+      if (!raw) return
+      const g = JSON.parse(raw) as Guardado
+      for (const c of campos) {
+        const input = formRef.current.elements.namedItem(c.id) as HTMLInputElement | null
+        if (input && g.valores?.[c.id]) input.value = g.valores[c.id]
+      }
+      /* eslint-disable react-hooks/set-state-in-effect -- se lee un sistema externo (sessionStorage) una vez, al aparecer el formulario */
+      if (g.entrega) setEntrega(g.entrega)
+      if (g.codigoAplicado) {
+        setCodigoAplicado(true)
+        setCodigo(CODIGO_DESCUENTO)
+        setCodigoMsg('Código aplicado: 15% de descuento.')
+      }
+      /* eslint-enable react-hooks/set-state-in-effect */
+    } catch {
+      /* si el dato guardado está roto, se empieza vacío */
+    }
+  }, [hayLineas])
+
+  const guardar = (cambios: Partial<Guardado> = {}) => {
+    const form = formRef.current
+    if (!form) return
+    const valores: Record<string, string> = {}
+    for (const c of campos) valores[c.id] = (form.elements.namedItem(c.id) as HTMLInputElement | null)?.value ?? ''
+    sessionStorage.setItem(FORM_KEY, JSON.stringify({ valores, entrega, codigoAplicado, ...cambios }))
+  }
+
+  const aplicarCodigo = (ok: boolean, msg: string) => {
+    setCodigoAplicado(ok)
+    setCodigoMsg(msg)
+    guardar({ codigoAplicado: ok })
+  }
+
+  // Suscribirse sin salir de la compra: usa el email que ya escribiste arriba.
+  const suscribirseAca = () => {
+    const email = formRef.current?.elements.namedItem('email') as HTMLInputElement | null
+    if (!email || !email.value.trim() || !email.validity.valid) {
+      setCodigoMsg('Escribí tu email arriba y te suscribimos con ese.')
+      email?.focus()
+      return
+    }
+    setCodigo(CODIGO_DESCUENTO)
+    aplicarCodigo(true, `Listo, te suscribimos con ${email.value.trim()}. Tu código es ${CODIGO_DESCUENTO} y ya lo aplicamos: 15% de descuento.`)
+  }
 
   const envio = entrega === 'retiro' || totalPrice >= ENVIO_GRATIS_DESDE ? 0 : COSTO_ENVIO
   const descuento = codigoAplicado ? Math.round(totalPrice * DESCUENTO) : 0
@@ -71,6 +130,7 @@ export default function Checkout() {
       'herbaria-pedido',
       JSON.stringify({ numero: Math.floor(1000 + Math.random() * 9000), nombre, total, entrega })
     )
+    sessionStorage.removeItem(FORM_KEY)
     clearCart()
     router.push('/compra/confirmacion')
   }
@@ -80,12 +140,16 @@ export default function Checkout() {
       <div className="container stack" style={{ '--stack-gap': '2rem' } as React.CSSProperties}>
         <ol className={styles.steps} aria-label="Pasos de la compra">
           <li aria-current="step">1. Envío</li>
-          <li>2. Pago</li>
-          <li>3. Listo</li>
+          <li>2. Listo</li>
         </ol>
 
         <div className={styles.layout}>
-          <form noValidate onSubmit={onSubmit} className="stack" style={{ '--stack-gap': '1.5rem' } as React.CSSProperties}>
+          <form
+            ref={formRef}
+            noValidate
+            onSubmit={onSubmit}
+            onInput={() => guardar()}
+            className="stack" style={{ '--stack-gap': '1.5rem' } as React.CSSProperties}>
             <h1 className="h2">¿A dónde te la mandamos?</h1>
 
             {Object.keys(errores).length > 0 && (
@@ -140,7 +204,11 @@ export default function Checkout() {
                 ] as const
               ).map((o) => (
                 <label key={o.id} className={`${styles.deliveryOption} ${entrega === o.id ? styles.deliveryOn : ''}`}>
-                  <input type="radio" name="entrega" value={o.id} checked={entrega === o.id} onChange={() => setEntrega(o.id)} />
+                  <input type="radio" name="entrega" value={o.id} checked={entrega === o.id} onChange={() => {
+                      setEntrega(o.id)
+                      guardar({ entrega: o.id })
+                    }}
+                  />
                   <span className={styles.deliveryText}>
                     <strong>{o.t}</strong>
                     <span className="muted">{o.d}</span>
@@ -155,7 +223,7 @@ export default function Checkout() {
                 ← Seguir comprando
               </Link>
               <button type="submit" className="btn">
-                Continuar al pago
+                Confirmar pedido
               </button>
             </div>
             <p className="fieldHint">Proyecto conceptual: no se cobra nada ni se envían tus datos.</p>
@@ -191,8 +259,7 @@ export default function Checkout() {
                   onClick={() => {
                     const ok =
                       codigo.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === CODIGO_DESCUENTO
-                    setCodigoAplicado(ok)
-                    setCodigoMsg(ok ? 'Código aplicado: 15% de descuento.' : 'Ese código no existe.')
+                    aplicarCodigo(ok, ok ? 'Código aplicado: 15% de descuento.' : 'Ese código no existe.')
                   }}
                 >
                   Aplicar
@@ -204,9 +271,9 @@ export default function Checkout() {
               {!codigoAplicado && (
                 <p className="fieldHint">
                   ¿No tenés código?{' '}
-                  <Link href="/#suscribirte" className="textLink">
-                    Suscribite y te damos uno de 15%
-                  </Link>
+                  <button type="button" className={`textLink ${styles.inlineLink}`} onClick={suscribirseAca}>
+                    Suscribite con tu email y te damos uno de 15%
+                  </button>
                   .
                 </p>
               )}

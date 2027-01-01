@@ -1,18 +1,21 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCart } from '../../context/CartContext'
 import { formatPrice, plantaSlug } from '../../lib/catalogo'
 import {
+  catalogoDesde,
+  etiquetaParcial,
   etiquetasResultado,
   preguntas,
-  recomendar,
-  urlCatalogoDesde,
+  resultado,
   type Respuestas,
 } from '../../lib/test'
 import styles from './Test.module.css'
+
+const TEST_KEY = 'herbaria-test'
 
 export default function Test() {
   const { addItem } = useCart()
@@ -21,6 +24,30 @@ export default function Test() {
   const [error, setError] = useState(false)
   const [terminado, setTerminado] = useState(false)
   const titulo = useRef<HTMLHeadingElement>(null)
+
+  // El progreso se guarda en la pestaña: si abrís una ficha y volvés, seguís donde estabas.
+  const restaurado = useRef(false)
+  useLayoutEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(TEST_KEY)
+      if (raw) {
+        const g = JSON.parse(raw) as { paso: number; respuestas: Respuestas; terminado: boolean }
+        /* eslint-disable react-hooks/set-state-in-effect -- se lee un sistema externo (sessionStorage) una vez, al montar */
+        setRespuestas(g.respuestas ?? {})
+        setPaso(Math.min(Math.max(0, g.paso ?? 0), preguntas.length - 1))
+        setTerminado(Boolean(g.terminado))
+        /* eslint-enable react-hooks/set-state-in-effect */
+      }
+    } catch {
+      /* si el dato guardado está roto, se empieza de cero */
+    }
+    restaurado.current = true
+  }, [])
+
+  useEffect(() => {
+    if (!restaurado.current) return
+    sessionStorage.setItem(TEST_KEY, JSON.stringify({ paso, respuestas, terminado }))
+  }, [paso, respuestas, terminado])
 
   // Al cambiar de pantalla, el foco va al título para que se anuncie la nueva pregunta.
   const primeraVez = useRef(true)
@@ -46,8 +73,21 @@ export default function Test() {
   }
 
   if (terminado) {
-    const recs = recomendar(respuestas).slice(0, 3)
-    const total = recomendar(respuestas).filter((r) => r.puntaje > 0).length
+    const { recs, exactas } = resultado(respuestas)
+    const mas = exactas - recs.filter((r) => !r.parcial).length
+    const catalogo = catalogoDesde(respuestas)
+    const tituloResultado =
+      exactas >= 3
+        ? 'Estas 3 plantas van a estar bien con vos'
+        : exactas > 0
+          ? `${exactas === 1 ? 'Encontramos 1 planta' : `Encontramos ${exactas} plantas`} para todo lo que elegiste`
+          : 'Ninguna planta cumple todo lo que elegiste'
+    const bajada =
+      exactas >= 3
+        ? null
+        : exactas > 0
+          ? 'Sumamos otras que coinciden en parte y te marcamos en qué no.'
+          : 'Estas son las que más se acercan. Te marcamos en qué no coinciden.'
     const resumen = preguntas
       .map((q) => {
         const o = q.opciones.find((op) => op.value === respuestas[q.id])
@@ -60,8 +100,9 @@ export default function Test() {
         <div className="container stack" style={{ '--stack-gap': '2.5rem' } as React.CSSProperties}>
           <div className="stack">
             <h1 id="resultado-titulo" className={`h1 ${styles.resultTitle}`} tabIndex={-1} ref={titulo}>
-              Estas 3 plantas van a estar bien con vos
+              {tituloResultado}
             </h1>
+            {bajada && <p className="lead">{bajada}</p>}
             <div className="btnRow" style={{ alignItems: 'center' }}>
               <ul className={styles.summary} aria-label="Tus respuestas">
                 {resumen.map((r) => (
@@ -86,7 +127,7 @@ export default function Test() {
           <ol className={`grid grid--stack-mobile ${styles.results}`} style={{ '--cols': 3 } as React.CSSProperties}>
             {recs.map((r, i) => (
               <li key={r.planta.id} className={`panel ${styles.result} animIn`} style={{ animationDelay: `${i * 120}ms` }}>
-                <p className="eyebrow">{etiquetasResultado[i]}</p>
+                <p className="eyebrow">{r.parcial ? etiquetaParcial : etiquetasResultado[i]}</p>
                 <div className={styles.resultImg}>
                   <Image src={r.planta.imagen} alt="" fill sizes="(max-width: 760px) 100vw, 380px" className={styles.cover} />
                 </div>
@@ -98,6 +139,12 @@ export default function Test() {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+                {r.aviso && (
+                  <p className={styles.aviso}>
+                    <span className="visually-hidden">No coincide en todo: </span>
+                    {r.aviso}.
+                  </p>
+                )}
                 <div className={styles.resultFoot}>
                   <p className={styles.price}>{formatPrice(r.planta.precio)}</p>
                   <div className="btnRow">
@@ -117,12 +164,14 @@ export default function Test() {
             <div>
               <h2 className="h3">¿Ninguna te convence?</h2>
               <p className="muted">
-                {total > 3
-                  ? `Hay ${total - 3} plantas más que también encajan con tus respuestas.`
-                  : 'Mirá el catálogo con los filtros que salen de tus respuestas.'}
+                {catalogo.sinFiltros.length > 0
+                  ? `En el catálogo te mostramos ${catalogo.cantidad === 1 ? 'la que cumple' : `las ${catalogo.cantidad} que cumplen`} el resto de tus respuestas, sin filtrar por ${catalogo.sinFiltros.join(' ni por ')}.`
+                  : mas > 0
+                    ? `Hay ${mas === 1 ? '1 planta más que también encaja' : `${mas} plantas más que también encajan`} con tus respuestas.`
+                    : 'Mirá el catálogo con los filtros que salen de tus respuestas.'}
               </p>
             </div>
-            <Link href={urlCatalogoDesde(respuestas)} className="btn btn--secondary">
+            <Link href={catalogo.url} className="btn btn--secondary">
               Verlas en el catálogo
             </Link>
           </div>

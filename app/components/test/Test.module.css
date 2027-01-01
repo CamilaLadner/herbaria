@@ -183,3 +183,12 @@
     flex: 1;
   }
 }
+
+/* Aviso cuando la planta coincide solo en parte con las respuestas. */
+.aviso {
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-field);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}

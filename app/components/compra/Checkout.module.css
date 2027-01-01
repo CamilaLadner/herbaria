@@ -189,3 +189,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Botón con aspecto de link, para suscribirse sin salir de la compra. */
+.inlineLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

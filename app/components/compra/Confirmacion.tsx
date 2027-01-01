@@ -21,9 +21,8 @@ export default function Confirmacion() {
       <div className="container stack" style={{ '--stack-gap': '2rem', maxWidth: '960px' } as React.CSSProperties}>
         <ol className="mono" aria-label="Pasos de la compra" style={{ display: 'flex', gap: '1.5rem', listStyle: 'none', padding: 0 }}>
           <li>1. Envío</li>
-          <li>2. Pago</li>
           <li aria-current="step">
-            <strong>3. Listo</strong>
+            <strong>2. Listo</strong>
           </li>
         </ol>
         {pedido && <p className="eyebrow">Pedido N.º {pedido.numero}</p>}
