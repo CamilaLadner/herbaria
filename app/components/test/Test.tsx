@@ -27,10 +27,13 @@ export default function Test() {
 
   // El progreso se guarda en la pestaña: si abrís una ficha y volvés, seguís donde estabas.
   const restaurado = useRef(false)
+  const saltarFoco = useRef(false)
   useLayoutEffect(() => {
     try {
       const raw = sessionStorage.getItem(TEST_KEY)
       if (raw) {
+        // Al volver no se mueve el foco: la persona sigue donde estaba.
+        saltarFoco.current = true
         const g = JSON.parse(raw) as { paso: number; respuestas: Respuestas; terminado: boolean }
         /* eslint-disable react-hooks/set-state-in-effect -- se lee un sistema externo (sessionStorage) una vez, al montar */
         setRespuestas(g.respuestas ?? {})
@@ -54,6 +57,10 @@ export default function Test() {
   useEffect(() => {
     if (primeraVez.current) {
       primeraVez.current = false
+      return
+    }
+    if (saltarFoco.current) {
+      saltarFoco.current = false
       return
     }
     titulo.current?.focus()
