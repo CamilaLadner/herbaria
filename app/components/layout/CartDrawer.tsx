@@ -111,7 +111,7 @@ export default function CartDrawer() {
               </div>
               <p className="muted">El envío y el descuento se calculan en el paso siguiente.</p>
               <Link href="/compra" className="btn btn--block" onClick={closeCart}>
-                Ir a pagar
+                Finalizar compra
               </Link>
               <button type="button" className="btn btn--secondary btn--block" onClick={closeCart}>
                 Seguir comprando
